@@ -39,3 +39,145 @@
 .nav-links span:hover {
   color: #00e5ff;
 }
+
+/* =========================================
+   RESPONSIVE NAVBAR
+========================================= */
+
+/* 1200px */
+
+@media (max-width: 1200px) {
+
+  .navbar {
+
+    padding: 0 40px;
+  }
+
+  .logo {
+
+    font-size: 26px;
+  }
+
+  .nav-links {
+
+    gap: 24px;
+  }
+
+  .nav-links span {
+
+    font-size: 15px;
+  }
+}
+
+/* 992px */
+
+@media (max-width: 992px) {
+
+  .navbar {
+
+    height: 72px;
+
+    padding: 0 28px;
+  }
+
+  .logo {
+
+    font-size: 22px;
+  }
+
+  .nav-links {
+
+    gap: 18px;
+  }
+
+  .nav-links span {
+
+    font-size: 14px;
+  }
+}
+
+/* 768px */
+
+@media (max-width: 768px) {
+
+  .navbar {
+
+    height: auto;
+
+    padding: 18px 20px;
+
+    flex-direction: column;
+
+    gap: 18px;
+  }
+
+  .logo {
+
+    font-size: 24px;
+
+    text-align: center;
+  }
+
+  .nav-links {
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 16px;
+  }
+
+  .nav-links span {
+
+    font-size: 13px;
+  }
+}
+
+/* 480px */
+
+@media (max-width: 480px) {
+
+  .navbar {
+
+    padding: 16px 14px;
+
+    gap: 14px;
+  }
+
+  .logo {
+
+    font-size: 20px;
+
+    line-height: 1.2;
+  }
+
+  .nav-links {
+
+    gap: 12px;
+  }
+
+  .nav-links span {
+
+    font-size: 12px;
+  }
+}
+
+/* 360px */
+
+@media (max-width: 360px) {
+
+  .logo {
+
+    font-size: 17px;
+  }
+
+  .nav-links {
+
+    gap: 10px;
+  }
+
+  .nav-links span {
+
+    font-size: 11px;
+  }
+}

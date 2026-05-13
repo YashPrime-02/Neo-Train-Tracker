@@ -964,3 +964,454 @@
   box-shadow:
     0 0 12px var(--train-theme);
 }
+
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+========================================= */
+
+/* LARGE LAPTOP */
+
+@media (max-width: 1400px) {
+
+  .route-visualizer {
+
+    padding: 60px 50px 80px;
+  }
+
+  .visualizer-layout {
+
+    grid-template-columns: 1fr 320px;
+
+    gap: 50px;
+  }
+
+  .visualizer-header {
+
+    font-size: 44px;
+  }
+
+  .station.major .station-node {
+
+    width: 82px;
+    height: 82px;
+
+    font-size: 18px;
+  }
+
+  .train-marker {
+
+    font-size: 52px;
+
+    left: calc(50% - 82px);
+  }
+}
+
+/* TABLET LANDSCAPE */
+
+@media (max-width: 1100px) {
+
+  .route-visualizer {
+
+    padding: 45px 30px 70px;
+
+    border-radius: 28px;
+  }
+
+  .visualizer-layout {
+
+    grid-template-columns: 1fr;
+
+    gap: 50px;
+  }
+
+  .telemetry-panel {
+
+    position: relative;
+
+    top: unset;
+
+    width: 100%;
+  }
+
+  .telemetry-grid {
+
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .visualizer-header {
+
+    font-size: 38px;
+
+    margin-bottom: 50px;
+  }
+
+  .train-marker {
+
+    font-size: 48px;
+
+    left: calc(50% - 75px);
+  }
+
+  .arrival-station {
+
+    font-size: 30px;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+
+  .route-visualizer {
+
+    padding: 35px 20px 60px;
+
+    border-radius: 24px;
+  }
+
+  .visualizer-header {
+
+    font-size: 30px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 40px;
+  }
+
+  .operation-banner {
+
+    width: 100%;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 14px 18px;
+
+    font-size: 12px;
+  }
+
+  .metro-line,
+  .metro-progress {
+
+    width: 7px;
+  }
+
+  .station.major .station-node {
+
+    width: 64px;
+    height: 64px;
+
+    font-size: 14px;
+
+    border-width: 3px;
+  }
+
+  .station.sub .station-node {
+
+    width: 32px;
+    height: 32px;
+
+    font-size: 8px;
+
+    border-width: 2px;
+  }
+
+  .station-tooltip {
+
+    font-size: 11px;
+
+    padding: 10px 14px;
+  }
+
+  .train-marker {
+
+    font-size: 38px;
+
+    left: calc(50% - 58px);
+  }
+
+  .telemetry-grid {
+
+    grid-template-columns: 1fr;
+  }
+
+  .telemetry-card {
+
+    min-height: 110px;
+
+    padding: 18px;
+
+    border-radius: 22px;
+  }
+
+  .telemetry-icon {
+
+    width: 48px;
+    height: 48px;
+
+    font-size: 18px;
+  }
+
+  .telemetry-card h4 {
+
+    font-size: 12px;
+  }
+
+  .telemetry-card p {
+
+    font-size: 16px;
+  }
+
+  .arrival-panel {
+
+    padding: 24px;
+
+    border-radius: 22px;
+  }
+
+  .arrival-station {
+
+    font-size: 24px;
+  }
+
+  .arrival-platform {
+
+    font-size: 13px;
+  }
+
+  .next-station-box {
+
+    padding: 24px;
+
+    border-radius: 22px;
+
+    font-size: 13px;
+  }
+
+  .next-station-box span {
+
+    font-size: 20px;
+  }
+
+  .train-info-banner {
+
+    padding: 18px;
+
+    gap: 14px;
+
+    border-radius: 22px;
+  }
+
+  .train-info-banner h3 {
+
+    font-size: 18px;
+  }
+
+  .train-info-banner p {
+
+    font-size: 11px;
+  }
+
+  .train-color-indicator {
+
+    width: 12px;
+    height: 60px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+  .route-visualizer {
+
+    padding: 28px 14px 50px;
+
+    border-radius: 20px;
+  }
+
+  .visualizer-header {
+
+    font-size: 24px;
+
+    line-height: 1.2;
+  }
+
+  .operation-banner {
+
+    font-size: 10px;
+
+    padding: 12px 14px;
+
+    gap: 8px;
+  }
+
+  .status-dot {
+
+    width: 8px;
+    height: 8px;
+  }
+
+  .metro-line,
+  .metro-progress {
+
+    width: 5px;
+  }
+
+  .station.major .station-node {
+
+    width: 52px;
+    height: 52px;
+
+    font-size: 11px;
+  }
+
+  .station.sub .station-node {
+
+    width: 24px;
+    height: 24px;
+
+    font-size: 6px;
+  }
+
+  .train-marker {
+
+    font-size: 28px;
+
+    left: calc(50% - 42px);
+  }
+
+  .station-tooltip {
+
+    display: none;
+  }
+
+  .arrival-panel {
+
+    padding: 18px;
+  }
+
+  .arrival-label {
+
+    font-size: 11px;
+  }
+
+  .arrival-station {
+
+    font-size: 20px;
+  }
+
+  .arrival-platform {
+
+    font-size: 11px;
+  }
+
+  .telemetry-card {
+
+    min-height: 95px;
+
+    padding: 16px;
+
+    gap: 10px;
+  }
+
+  .telemetry-icon {
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 14px;
+
+    font-size: 16px;
+  }
+
+  .telemetry-card h4 {
+
+    font-size: 11px;
+  }
+
+  .telemetry-card p {
+
+    font-size: 14px;
+  }
+
+  .next-station-box {
+
+    padding: 18px;
+
+    font-size: 11px;
+  }
+
+  .next-station-box span {
+
+    font-size: 17px;
+  }
+
+  .train-info-banner {
+
+    align-items: flex-start;
+
+    padding: 16px;
+  }
+
+  .train-info-banner h3 {
+
+    font-size: 15px;
+  }
+
+  .train-info-banner p {
+
+    font-size: 10px;
+  }
+
+  .train-color-indicator {
+
+    width: 10px;
+    height: 52px;
+  }
+}
+
+/* EXTRA SMALL DEVICES */
+
+@media (max-width: 360px) {
+
+  .visualizer-header {
+
+    font-size: 20px;
+  }
+
+  .station.major .station-node {
+
+    width: 46px;
+    height: 46px;
+
+    font-size: 10px;
+  }
+
+  .station.sub .station-node {
+
+    width: 20px;
+    height: 20px;
+
+    font-size: 5px;
+  }
+
+  .train-marker {
+
+    font-size: 22px;
+
+    left: calc(50% - 34px);
+  }
+
+  .arrival-station {
+
+    font-size: 17px;
+  }
+
+  .next-station-box span {
+
+    font-size: 15px;
+  }
+}
