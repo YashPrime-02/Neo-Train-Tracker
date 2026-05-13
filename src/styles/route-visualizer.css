@@ -1,0 +1,966 @@
+.route-visualizer {
+
+  width: 100%;
+  max-width: 1600px;
+
+  margin: 0 auto;
+
+  border-radius: 40px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(12,18,35,0.92),
+      rgba(18,25,48,0.88)
+    );
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(24px);
+
+  padding: 70px 70px 90px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 0 80px rgba(0,229,255,0.08),
+    inset 0 0 40px rgba(255,255,255,0.03);
+}
+
+/* HEADER */
+
+.visualizer-header {
+
+  text-align: center;
+
+  font-size: 52px;
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 70px;
+
+  background:
+    linear-gradient(
+      to right,
+      #00e5ff,
+      #8b5cf6
+    );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* LAYOUT */
+
+.visualizer-layout {
+
+  display: grid;
+
+  grid-template-columns:
+    1fr 360px;
+
+  gap: 70px;
+
+  align-items: flex-start;
+}
+
+/* ROUTE */
+
+.vertical-route {
+
+  position: relative;
+
+  width: 100%;
+}
+
+/* METRO LINE */
+
+.metro-line {
+
+  position: absolute;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  top: 0;
+
+  width: 10px;
+  height: 100%;
+
+  border-radius: 30px;
+
+  background:
+    rgba(255,255,255,0.08);
+
+  overflow: hidden;
+}
+
+/* ACTIVE PROGRESS */
+
+.metro-progress {
+
+  position: absolute;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  top: 0;
+
+  width: 10px;
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #00e5ff,
+      #00ff88
+    );
+
+  box-shadow:
+    0 0 20px rgba(0,229,255,0.8),
+    0 0 40px rgba(0,255,136,0.4);
+
+  z-index: 2;
+}
+
+/* STATIONS */
+
+.station {
+
+  position: absolute;
+
+  transform: translate(-50%, -50%);
+
+  transition: 0.4s ease;
+
+  z-index: 5;
+}
+
+/* MAJOR STATION */
+
+.station.major .station-node {
+
+  width: 92px;
+  height: 92px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at top,
+      #12213f,
+      #08111f
+    );
+
+  border: 4px solid #00e5ff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+
+  font-size: 22px;
+  font-weight: 800;
+
+  box-shadow:
+    0 0 35px rgba(0,229,255,0.35);
+
+  transition: 0.4s ease;
+}
+
+/* SUB STATION */
+
+.station.sub .station-node {
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #8b5cf6,
+      #6d4df2
+    );
+
+  border: 3px solid rgba(255,255,255,0.95);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  box-shadow:
+    0 0 20px rgba(139,92,246,0.8);
+
+  transition: 0.4s ease;
+}
+
+/* ACTIVE */
+
+.station.active .station-node {
+
+  border-color: #ff4d4d;
+
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(255,77,77,0.35),
+      rgba(80,10,10,0.95)
+    );
+
+  box-shadow:
+    0 0 45px rgba(255,77,77,0.95);
+
+  animation: pulseStation 1.2s infinite;
+}
+
+/* COMPLETED */
+
+.station.completed .station-node {
+
+  border-color: #00ff88;
+
+  box-shadow:
+    0 0 40px rgba(0,255,136,0.8);
+}
+
+/* HALTED */
+
+.station.halted .station-node {
+
+  border-color: #ffcc00;
+
+  box-shadow:
+    0 0 50px rgba(255,204,0,0.95);
+
+  animation: haltedPulse 1s infinite;
+}
+
+/* STATION GLOW */
+
+.station-light {
+
+  position: absolute;
+
+  inset: -25px;
+
+  border-radius: 50%;
+
+  opacity: 0;
+
+  transition: 0.4s;
+}
+
+.station.active .station-light {
+
+  opacity: 1;
+
+  background:
+    radial-gradient(
+      rgba(255,77,77,0.4),
+      transparent 70%
+    );
+}
+
+/* TRAIN */
+
+.train-marker {
+
+  position: absolute;
+
+  left: calc(50% - 95px);
+
+  transform: translateY(-50%);
+
+  font-size: 62px;
+
+  z-index: 20;
+
+  filter:
+    drop-shadow(0 0 25px rgba(0,229,255,0.9));
+
+  transition:
+    filter 0.3s ease,
+    transform 0.3s ease;
+}
+
+.train-marker.train-halted {
+
+  filter:
+    drop-shadow(0 0 30px rgba(255,204,0,1));
+}
+
+/* TELEMETRY */
+
+.telemetry-panel {
+
+  position: sticky;
+
+  top: 100px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+}
+
+
+.telemetry-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 18px;
+}
+
+/* CARD */
+.telemetry-card {
+
+  min-height: 130px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.08),
+      rgba(255,255,255,0.04)
+    );
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+
+  border-radius: 28px;
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 16px;
+
+  backdrop-filter: blur(24px);
+
+  box-shadow:
+    0 0 35px rgba(0,229,255,0.05);
+
+  transition:
+    transform 0.3s ease,
+    border 0.3s ease;
+}
+
+/* ICON */
+
+.telemetry-icon {
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #00e5ff,
+      #8b5cf6
+    );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 22px;
+
+  color: white;
+
+  box-shadow:
+    0 0 20px rgba(0,229,255,0.35);
+}
+
+/* TEXT */
+
+.telemetry-card h4 {
+
+  color: rgba(255,255,255,0.6);
+
+  font-size: 14px;
+
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.telemetry-card p {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.1;
+}
+
+/* NEXT STATION */
+
+.next-station-box {
+
+  padding: 34px;
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0,229,255,0.15),
+      rgba(139,92,246,0.15)
+    );
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  color: rgba(255,255,255,0.7);
+
+  letter-spacing: 1px;
+}
+
+.next-station-box span {
+
+  display: block;
+
+  margin-top: 12px;
+
+  color: white;
+
+  font-size: 24px;
+
+  font-weight: 900;
+}
+
+/* ANIMATIONS */
+
+@keyframes pulseStation {
+
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes haltedPulse {
+
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.16);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* TOOLTIP */
+
+.station-tooltip {
+
+  position: absolute;
+
+  left: 50%;
+
+  transform:
+    translateX(-50%)
+    translateY(-14px);
+
+  bottom: 115%;
+
+  padding: 12px 18px;
+
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(12,18,35,0.98),
+      rgba(20,28,52,0.95)
+    );
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+
+  color: white;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  letter-spacing: 0.4px;
+
+  white-space: nowrap;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+
+  z-index: 50;
+
+  box-shadow:
+    0 0 30px rgba(0,229,255,0.15);
+}
+
+/* TOOLTIP ARROW */
+
+.station-tooltip::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  top: 100%;
+
+  width: 14px;
+  height: 14px;
+
+  background:
+    rgba(16,22,40,0.98);
+
+  rotate: 45deg;
+
+  border-right:
+    1px solid rgba(255,255,255,0.08);
+
+  border-bottom:
+    1px solid rgba(255,255,255,0.08);
+}
+
+/* SHOW TOOLTIP */
+
+.station:hover .station-tooltip {
+
+  opacity: 1;
+
+  visibility: visible;
+
+  transform:
+    translateX(-50%)
+    translateY(-24px);
+}
+
+/* ACTIVE TOOLTIP */
+
+.station.active .station-tooltip {
+
+  opacity: 1;
+
+  visibility: visible;
+
+  transform:
+    translateX(-50%)
+    translateY(-24px);
+
+  box-shadow:
+    0 0 35px rgba(255,77,77,0.25);
+}
+
+/* OPERATION BANNER */
+
+.operation-banner {
+
+  width: fit-content;
+
+  margin:
+    -20px auto 50px;
+
+  padding: 14px 24px;
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0,255,136,0.16),
+      rgba(0,229,255,0.12)
+    );
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  box-shadow:
+    0 0 25px rgba(0,255,136,0.15);
+}
+
+/* HALT MODE */
+
+.operation-banner.halt-mode {
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,204,0,0.15),
+      rgba(255,77,77,0.12)
+    );
+
+  box-shadow:
+    0 0 30px rgba(255,204,0,0.18);
+}
+
+/* STATUS DOT */
+
+.status-dot {
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: #00ff88;
+
+  box-shadow:
+    0 0 12px #00ff88;
+
+  animation:
+    pulseDot 1s infinite;
+}
+
+.halt-mode .status-dot {
+
+  background: #ffcc00;
+
+  box-shadow:
+    0 0 12px #ffcc00;
+}
+
+/* ARRIVAL PANEL */
+
+.arrival-panel {
+
+  margin-bottom: 26px;
+
+  padding: 30px;
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0,229,255,0.15),
+      rgba(139,92,246,0.12)
+    );
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+
+  box-shadow:
+    0 0 35px rgba(0,229,255,0.08);
+}
+
+/* LABEL */
+
+.arrival-label {
+
+  color:
+    rgba(255,255,255,0.65);
+
+  font-size: 13px;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 12px;
+}
+
+/* STATION */
+
+.arrival-station {
+
+  color: white;
+
+  font-size: 38px;
+
+  font-weight: 900;
+
+  line-height: 1.1;
+}
+
+/* PLATFORM */
+
+.arrival-platform {
+
+  margin-top: 14px;
+
+  color: #00e5ff;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+}
+
+/* DOT ANIMATION */
+
+@keyframes pulseDot {
+
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scale(1.4);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   TRAIN THEME VARIABLES
+========================================= */
+
+.route-visualizer {
+
+  --train-theme: #00e5ff;
+}
+
+/* =========================================
+   TRAIN INFO BANNER
+========================================= */
+
+.train-info-banner {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 24px;
+
+  border-radius: 28px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.06),
+      rgba(255,255,255,0.03)
+    );
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(24px);
+
+  box-shadow:
+    0 0 35px rgba(0,0,0,0.18);
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+/* GLOW STRIP */
+
+.train-color-indicator {
+
+  width: 18px;
+  height: 82px;
+
+  border-radius: 30px;
+
+  flex-shrink: 0;
+
+  box-shadow:
+    0 0 25px var(--train-theme),
+    0 0 45px var(--train-theme);
+}
+
+/* TITLE */
+
+.train-info-banner h3 {
+
+  color: white;
+
+  font-size: 24px;
+
+  font-weight: 800;
+
+  margin-bottom: 8px;
+
+  line-height: 1.1;
+}
+
+/* SUBTITLE */
+
+.train-info-banner p {
+
+  color:
+    rgba(255,255,255,0.65);
+
+  font-size: 13px;
+
+  letter-spacing: 1px;
+
+  font-weight: 500;
+}
+
+/* =========================================
+   DYNAMIC THEME GLOWS
+========================================= */
+
+/* TRAIN */
+
+.train-marker {
+
+  filter:
+    drop-shadow(
+      0 0 25px var(--train-theme)
+    );
+}
+
+/* MAJOR STATION */
+
+.station.major .station-node {
+
+  box-shadow:
+    0 0 35px color-mix(
+      in srgb,
+      var(--train-theme) 55%,
+      transparent
+    );
+}
+
+/* ACTIVE NODE */
+
+.station.active .station-node {
+
+  border-color:
+    var(--train-theme);
+
+  box-shadow:
+    0 0 45px color-mix(
+      in srgb,
+      var(--train-theme) 75%,
+      transparent
+    );
+}
+
+/* TELEMETRY ICONS */
+
+.telemetry-icon {
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--train-theme),
+      #8b5cf6
+    );
+
+  box-shadow:
+    0 0 20px color-mix(
+      in srgb,
+      var(--train-theme) 45%,
+      transparent
+    );
+}
+
+/* ARRIVAL PANEL */
+
+.arrival-panel {
+
+  border:
+    1px solid color-mix(
+      in srgb,
+      var(--train-theme) 20%,
+      rgba(255,255,255,0.08)
+    );
+
+  box-shadow:
+    0 0 35px color-mix(
+      in srgb,
+      var(--train-theme) 12%,
+      transparent
+    );
+}
+
+/* NEXT STOP */
+
+.next-station-box {
+
+  border:
+    1px solid color-mix(
+      in srgb,
+      var(--train-theme) 18%,
+      rgba(255,255,255,0.08)
+    );
+}
+
+/* PROGRESS LINE */
+
+.metro-progress {
+
+  box-shadow:
+    0 0 20px color-mix(
+      in srgb,
+      var(--train-theme) 65%,
+      transparent
+    ),
+    0 0 45px color-mix(
+      in srgb,
+      var(--train-theme) 35%,
+      transparent
+    );
+}
+
+/* STATUS DOT */
+
+.status-dot {
+
+  background:
+    var(--train-theme);
+
+  box-shadow:
+    0 0 12px var(--train-theme);
+}

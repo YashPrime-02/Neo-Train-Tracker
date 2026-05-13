@@ -1,0 +1,97 @@
+.home-page {
+  min-height: 100vh;
+
+  position: relative;
+
+  overflow-x: hidden;
+
+  padding-bottom: 80px;
+}
+
+/* HERO */
+
+.hero-section {
+  width: 100%;
+
+  min-height: 75vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 60px 40px;
+}
+
+/* ROUTE SECTION */
+
+.visualizer-section {
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+
+  margin-top: -40px;
+
+  padding: 0 40px;
+}
+
+/* GRID */
+
+.background-grid {
+  position: fixed;
+  inset: 0;
+
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+  background-size: 50px 50px;
+
+  animation: moveGrid 12s linear infinite;
+}
+
+@keyframes moveGrid {
+
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(50px);
+  }
+}
+
+/* ORBS */
+
+.orb {
+  position: fixed;
+
+  border-radius: 50%;
+
+  filter: blur(120px);
+
+  opacity: 0.35;
+
+  z-index: 0;
+}
+
+.orb-1 {
+  width: 350px;
+  height: 350px;
+
+  background: #00e5ff;
+
+  top: -100px;
+  left: -100px;
+}
+
+.orb-2 {
+  width: 320px;
+  height: 320px;
+
+  background: #8b5cf6;
+
+  right: -120px;
+  bottom: -120px;
+}
+
